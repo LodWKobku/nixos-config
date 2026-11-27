@@ -16,7 +16,13 @@
             efi.canTouchEfiVariables = true;
         };
 
-        networking.networkmanager.enable = true; # Networking
+        networking = {
+            networkmanager.enable = true; # Networking
+            firewall.allowedUDPPorts = [ 
+                67  # Allow DHCP
+                11111 # Minecraft LAN 
+            ];
+        };
         time.timeZone = "Europe/Warsaw"; # Timezone
         nixpkgs.config.allowUnfree = true;  # Unfree packages
         boot.tmp.cleanOnBoot = true; # Automaticly cleaning /tmp
