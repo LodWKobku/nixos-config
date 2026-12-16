@@ -5,6 +5,13 @@
       runtimePkgs = [
         self'.packages.kitty
       ];
+      settings = {
+        theme = {
+          mode = "dark";
+          source = "community";
+          community_palette = "Catppuccin Frappe Rosewater";
+        };
+      };
     };
   };
 }
