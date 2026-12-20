@@ -6,6 +6,9 @@
         self'.packages.kitty
       ];
       settings = {
+        shell = {
+          font_family = "Open Sans";
+        };
         theme = {
           mode = "dark";
           source = "community";

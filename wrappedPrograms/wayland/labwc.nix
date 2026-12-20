@@ -2,8 +2,12 @@
     perSystem = { pkgs, lib, self', ... }: {
         packages.labwc = inputs.wrapper-modules.wrappers.labwc.wrap {
             inherit pkgs;
+            runtimePkgs = [
+                self'.packages.noctalia
+            ];
             fonts = [
                 pkgs.cascadia-code
+                pkgs.open-sans
             ];
             cursor = {
                 path = "${pkgs.oreo-cursors-plus}/share/icons";
@@ -37,13 +41,13 @@
                     </snapping>
                     <theme>
                         <font place="ActiveWindow">
-                            <name>CascadiaCodeNF</name>
+                            <name>OpenSans</name>
                             <size>10</size>
                             <slant>normal</slant>
                             <weight>normal</weight>
                         </font>
                         <font place="MenuItem">
-                            <name>CascadiaCodeNF</name>
+                            <name>OpenSans</name>
                             <size>11</size>
                             <slant>normal</slant>
                             <weight>normal</weight>
