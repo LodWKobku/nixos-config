@@ -6,7 +6,8 @@
                 self'.packages.fastfetch
                 self'.packages.starship
 
-                pkgs.devenv
+                # pkgs.devenv # Temperary disabled becouse of build errors
+                #${lib.getExe pkgs.devenv} hook fish | source
             ];
             plugins = [
                 pkgs.fishPlugins.done
@@ -18,8 +19,8 @@
             ''
                 fish_config theme choose catppuccin-frappe
                 ${lib.getExe self'.packages.starship} init fish | source
-                ${lib.getExe pkgs.devenv} hook fish | source
 
+                
                 # Disabling autocd in cd command
                 ${lib.concatLines ((lib.lists.take 5 cd-config) ++ [
                     ''

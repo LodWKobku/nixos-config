@@ -7,7 +7,7 @@
             vlc
             gnome-clocks
             # Proton
-            proton-vpn
+            # proton-vpn # Temperary disabled becouse of build errors
             proton-pass
             protonmail-desktop
         ];
