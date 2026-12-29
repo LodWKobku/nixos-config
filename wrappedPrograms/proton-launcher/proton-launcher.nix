@@ -2,11 +2,12 @@
     perSystem = { pkgs, lib, self', ... }: {
         packages.proton-launcher = pkgs.writeShellApplication {
             name = "proton-launcher";
-            runtimeInputs = [ 
-                (inputs.wrapper-modules.wrappers.rofi.wrap {
-                     inherit pkgs;
-                    theme = "${inputs.rofi-styles}/files/launchers/type-3/style-6.rasi";
-                })
+            runtimeInputs = [
+                self'.packages.rofi-proton-launcher
+                # (inputs.wrapper-modules.wrappers.rofi.wrap {
+                #      inherit pkgs;
+                #     theme = "${inputs.rofi-styles}/files/launchers/type-3/style-6.rasi";
+                # })
             ];
             text = 
             let
